@@ -1,0 +1,36 @@
+<!-- templates/recetas/lista.html -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Recetas</title>
+</head>
+<body>
+
+<h1>Lista de Recetas</h1>
+
+<a th:href="@{/recetas/nueva}">Nueva Receta</a>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Paciente</th>
+            <th>Médico</th>
+            <th>Descripción</th>
+            <th>Fecha</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr th:each="receta : ${recetas}">
+            <td th:text="${receta.id}">1</td>
+          <td th:text="${receta.paciente.nombres + ' ' + receta.paciente.apellidos}"></td>
+            <td th:text="${receta.medico.nombre}">Nombre Médico</td>
+            <td th:text="${receta.descripcion}">Dolor de cabeza</td>
+            <td th:text="${receta.fecha}">2025-08-01</td>
+        </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

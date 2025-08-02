@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Nueva Receta</title>
+</head>
+<body>
+
+<h1>Registrar Nueva Receta</h1>
+
+<form th:action="@{/recetas/guardar}" th:object="${receta}" method="post">
+
+    <label>Paciente:</label>
+    <select th:field="*{paciente.id}">
+        <option th:each="pac : ${pacientes}" th:value="${pac.id}" th:text="${pac.nombres + ' ' + pac.apellidos}"></option>
+    </select><br>
+
+    <label>Médico:</label>
+    <select th:field="*{medico.id}">
+        <option th:each="med : ${medicos}" th:value="${med.id}" th:text="${med.nombre}">Médico</option>
+    </select><br>
+
+    <label>Descripción:</label>
+    <textarea th:field="*{descripcion}"></textarea><br>
+
+    <label>Fecha:</label>
+    <input type="date" th:field="*{fecha}" /><br>
+
+    <button type="submit">Guardar</button>
+</form>
+
+</body>
+</html>

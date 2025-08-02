@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Recetas</title>
+</head>
+<body>
+    <header>
+        <h1>Centro de Salud Vital</h1>
+        <nav>
+            <a th:href="@{/}">Inicio</a> |
+            <a th:href="@{/pacientes}">Pacientes</a> |
+            <a th:href="@{/citas}">Citas</a> |
+            <a th:href="@{/medicos}">Médicos</a> |
+            <a th:href="@{/recetas}">Recetas</a>
+        </nav>
+        <hr/>
+    </header>
+
+    <main>
+        <h2>Recetas Médicas</h2>
+        <table border="1">
+            <thead>
+            <tr>
+                <th>#</th>
+                <th>Paciente</th>
+                <th>Medicamento</th>
+                <th>Dosis</th>
+                <th>Frecuencia</th>
+                <th>Médico</th>
+                <th>Fecha</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="receta : ${recetas}">
+                <td th:text="${receta.id}"></td>
+                <td th:text="${receta.paciente.nombre}"></td>
+                <td th:text="${receta.medicamento}"></td>
+                <td th:text="${receta.dosis}"></td>
+                <td th:text="${receta.frecuencia}"></td>
+                <td th:text="${receta.medico.nombre}"></td>
+                <td th:text="${#dates.format(receta.fechaEmision, 'dd/MM/yyyy')}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </main>
+
+    <footer>
+        <hr/>
+        <p>© 2025 Salud Vital</p>
+    </footer>
+</body>
+</html>
